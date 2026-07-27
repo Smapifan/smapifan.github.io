@@ -1,9 +1,263 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Smapifan</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smapifan - Profi GitHub Profil</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fafafa;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+
+  /* Header & Sprach-Dropdown */
+  header {
+    position: relative;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 2em;
+  }
+
+  /* Sprach-Dropdown oben rechts */
+  .lang-selector {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+  }
+  select {
+    padding: 6px 10px;
+    font-size: 1em;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+  }
+
+  /* Content Sektionen */
+section {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+h2 {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+.pro-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.pro-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.pro-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.pro-card h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.2em;
+}
+
+.pro-card p {
+  margin: 0;
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+footer {
+  text-align: center;
+  margin-top: 60px;
+  font-size: 0.9em;
+  color: #777;
+}
+</style>
 </head>
 <body>
-    <h1>PLACEHOLDER</h1>
+
+<header>
+  <h1>Smapifan</h1>
+  <div class="lang-selector">
+    <select id="languageSelect" aria-label="Sprache auswählen"></select>
+  </div>
+</header>
+
+<section id="intro">
+  <h2 id="about-title"></h2>
+  <p id="about-text"></p>
+</section>
+
+<section>
+  <h2 id="projects-title"></h2>
+  <div class="pro-list" id="projects-list"></div>
+</section>
+
+<footer>
+  <p>&copy; 2024 Smapifan</p>
+</footer>
+
+<script>
+const translations = {
+  de: {
+    about_title: "Über mich",
+    about_text: "Ich bin ein professioneller Entwickler mit Fokus auf Qualität und Best Practices. Hier eine Auswahl meiner Top-Projekte.",
+    projects_title: "Top-Projekte",
+    projects: [
+      { name: "Sicheres Login-System", desc: "Ein hochsicheres Authentifizierungssystem mit OAuth2 und JWT.", link: "#" },
+      { name: "Web-CRM", desc: "Eine modulare Customer-Relationship-Management Lösung für Unternehmen.", link: "#" },
+      { name: "Mobile App", desc: "Innovative mobile Anwendung mit React Native und Backend-Integration.", link: "#" },
+    ],
+  },
+  en: {
+    about_title: "About Me",
+    about_text: "I am a professional developer focused on quality and best practices. Here are some of my top projects.",
+    projects_title: "Top Projects",
+    projects: [
+      { name: "Secure Login System", desc: "A highly secure authentication system with OAuth2 and JWT.", link: "#" },
+      { name: "Web CRM", desc: "A modular Customer Relationship Management solution for businesses.", link: "#" },
+      { name: "Mobile App", desc: "Innovative mobile application with React Native and backend integration.", link: "#" },
+    ],
+  },
+  es: {
+    about_title: "Sobre mí",
+    about_text: "Soy un desarrollador profesional enfocado en calidad y buenas prácticas. Aquí algunos de mis principales proyectos.",
+    projects_title: "Proyectos Destacados",
+    projects: [
+      { name: "Sistema de Login Seguro", desc: "Un sistema de autenticación muy seguro con OAuth2 y JWT.", link: "#" },
+      { name: "CRM Web", desc: "Una solución modular de gestión de relaciones con clientes.", link: "#" },
+      { name: "Aplicación Móvil", desc: "Aplicación móvil innovadora con React Native y backend.", link: "#" },
+    ],
+  },
+  fr: {
+    about_title: "À propos",
+    about_text: "Je suis un développeur professionnel axé sur la qualité et les meilleures pratiques. Voici quelques-uns de mes projets principaux.",
+    projects_title: "Projets Majeurs",
+    projects: [
+      { name: "Système de Connexion Sécurisé", desc: "Un système d'authentification très sécurisé avec OAuth2 et JWT.", link: "#" },
+      { name: "CRM Web", desc: "Une solution modulaire de gestion de la relation client.", link: "#" },
+      { name: "Application Mobile", desc: "Application mobile innovante avec React Native et backend.", link: "#" },
+    ],
+  },
+  it: {
+    about_title: "Informazioni su di me",
+    about_text: "Sono uno sviluppatore professionale focalizzato su qualità e migliori pratiche. Ecco alcuni dei miei principali progetti.",
+    projects_title: "Progetti Top",
+    projects: [
+      { name: "Sistema di Login Sicuro", desc: "Sistema di autenticazione altamente sicuro con OAuth2 e JWT.", link: "#" },
+      { name: "CRM Web", desc: "Soluzione modulare di gestione clienti.", link: "#" },
+      { name: "App Mobile", desc: "Applicazione mobile innovativa con React Native e backend.", link: "#" },
+    ],
+  },
+  zh: {
+    about_title: "关于我",
+    about_text: "我是一名专业开发者，注重质量和最佳实践。以下是我的一些主要项目。",
+    projects_title: "主要项目",
+    projects: [
+      { name: "安全登录系统", desc: "具有OAuth2和JWT的高安全性身份验证系统。", link: "#" },
+      { name: "Web CRM", desc: "模块化客户关系管理解决方案。", link: "#" },
+      { name: "移动应用", desc: "使用React Native和后端集成的创新移动应用。", link: "#" },
+    ],
+  },
+  ja: {
+    about_title: "自己紹介",
+    about_text: "品質とベストプラクティスに焦点を当てたプロフェッショナルな開発者です。こちらは私の主なプロジェクトです。",
+    projects_title: "トッププロジェクト",
+    projects: [
+      { name: "安全なログインシステム", desc: "OAuth2とJWTを使用した高セキュリティ認証システム。", link: "#" },
+      { name: "Web CRM", desc: "モジュール式顧客管理ソリューション。", link: "#" },
+      { name: "モバイルアプリ", desc: "React Nativeとバックエンド統合の革新的なモバイルアプリ。", link: "#" },
+    ],
+  },
+  ru: {
+    about_title: "Обо мне",
+    about_text: "Профессиональный разработчик с упором на качество и лучшие практики. Вот некоторые из моих ключевых проектов.",
+    projects_title: "Лучшие Проекты",
+    projects: [
+      { name: "Безопасная система входа", desc: "Высокозащищенная система аутентификации с OAuth2 и JWT.", link: "#" },
+      { name: "Веб CRM", desc: "Модульное решение для управления взаимоотношениями с клиентами.", link: "#" },
+      { name: "Мобильное приложение", desc: "Инновационное мобильное приложение с React Native и интеграцией бекенда.", link: "#" },
+    ],
+  },
+  pt: {
+    about_title: "Sobre mim",
+    about_text: "Sou um desenvolvedor profissional focado em qualidade e boas práticas. Aqui alguns projetos destacados.",
+    projects_title: "Projetos Principais",
+    projects: [
+      { name: "Sistema de Login Seguro", desc: "Sistema de autenticação altamente seguro com OAuth2 e JWT.", link: "#" },
+      { name: "CRM Web", desc: "Solução modular de gerenciamento de clientes.", link: "#" },
+      { name: "Aplicativo Móvel", desc: "Aplicativo móvel inovador com React Native e backend integrado.", link: "#" },
+    ],
+  }
+};
+
+const langNames = {
+  de: "Deutsch",
+  en: "English",
+  es: "Español",
+  fr: "Français",
+  it: "Italiano",
+  zh: "中文",
+  ja: "日本語",
+  ru: "Русский",
+  pt: "Português"
+};
+
+let currentLang = 'de';
+
+// Funktion zum Laden der Sprache basierend auf Systemeinstellung
+function initLanguage() {
+  const navigatorLang = navigator.language.slice(0,2);
+  if (translations[navigatorLang]) {
+    currentLang = navigatorLang;
+  }
+  document.getElementById('languageSelect').value = currentLang;
+  updateContent();
+}
+
+// Funktion zum Aktualisieren des Inhalts
+function updateContent() {
+  const t = translations[currentLang];
+
+  document.getElementById('about-title').innerText = t.about_title;
+  document.getElementById('about-text').innerText = t.about_text;
+  document.getElementById('projects-title').innerText = t.projects_title;
+
+  const projectsContainer = document.getElementById('projects-list');
+  projectsContainer.innerHTML = '';
+  t.projects.forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'pro-card';
+    div.innerHTML = `<h3><a href="${p.link}" target="_blank">${p.name}</a></h3><p>${p.desc}</p>`;
+    projectsContainer.appendChild(div);
+  });
+}
+
+// Event für Dropdown
+document.getElementById('languageSelect').addEventListener('change', (e) => {
+  currentLang = e.target.value;
+  updateContent();
+});
+
+// Initial laden
+initLanguage();
+</script>
+
 </body>
 </html>
