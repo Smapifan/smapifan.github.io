@@ -1,0 +1,23 @@
+{
+  "about_title": "Über mich",
+  "about_text": "Ich bin ein professioneller Entwickler mit Fokus auf Qualität und Best Practices.",
+  "projects_title": "Top-Projekte",
+  "projects": [
+    {
+      "name": "Sicheres Login-System",
+      "desc": "Ein hochsicheres Authentifizierungssystem mit OAuth2 und JWT.",
+      "link": "#"
+    },
+    {
+      "name": "Web CRM",
+      "desc": "Eine modulare Customer-Relationship-Management Lösung.",
+      "link": "#"
+    },
+    {
+      "name": "Mobile App",
+      "desc": "Eine innovative mobile Anwendung mit React Native.",
+      "link": "#"
+    }
+  ],
+  "lang_select": "Sprache wählen"
+}
