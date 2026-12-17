@@ -439,7 +439,7 @@
     </button>
 
     <div class="header-actions">
-      <nav class="main-nav" aria-label="Main navigation">
+      <nav class="main-nav" data-i18n-aria="aria.navigation">
         <button class="nav-button" type="button" data-scroll="about" data-i18n="nav.about"></button>
         <button class="nav-button" type="button" data-scroll="projects" data-i18n="nav.projects"></button>
         <button class="nav-button editor-nav" type="button" id="editorNav" aria-expanded="false" aria-controls="editor" data-i18n="nav.editor"></button>
@@ -469,7 +469,7 @@
           </div>
         </div>
 
-        <aside class="hero-side" aria-label="Profile card">
+        <aside class="hero-side" data-i18n-aria="aria.profileCard">
           <div class="profile-symbol" aria-hidden="true">S.</div>
           <div class="side-label" data-i18n="hero.eyebrow"></div>
           <div class="side-name" id="sideName">Smapifan</div>
@@ -715,7 +715,9 @@
 
     function render() {
       document.documentElement.lang = currentLanguage;
-      document.title = appData.site.title || appData.site.name;
+      document.title = localized(appData.site.title) || appData.site.name;
+      const metaDescription = document.querySelector('meta[name="description"]');
+      if (metaDescription) metaDescription.content = localized(appData.site.description) || "";
       $("brandName").textContent = appData.site.name;
       $("sideName").textContent = appData.profile.name;
       $("footerName").textContent = appData.site.name;
@@ -723,6 +725,9 @@
 
       document.querySelectorAll("[data-i18n]").forEach((element) => {
         element.textContent = translate(element.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        element.setAttribute("aria-label", translate(element.dataset.i18nAria));
       });
 
       $("heroTitle").textContent = translate("hero.title");
