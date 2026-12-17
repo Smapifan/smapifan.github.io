@@ -717,7 +717,7 @@
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-header">
     <button class="brand" id="brandTop" type="button" aria-label="Smapifan">
-      <span class="brand-mark" aria-hidden="true">S.</span>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">S.</span>
       <span id="brandName">Smapifan</span>
     </button>
 
@@ -753,7 +753,7 @@
         </div>
 
         <aside class="hero-side" data-i18n-aria="aria.profileCard">
-          <div class="profile-symbol" aria-hidden="true">S.</div>
+          <div class="profile-symbol" id="profileSymbol" aria-hidden="true">S.</div>
           <div class="side-label" data-i18n="hero.eyebrow"></div>
           <div class="side-name" id="sideName">Smapifan</div>
           <div class="side-caption" id="sideHeadline"></div>
@@ -1049,6 +1049,10 @@
       const metaDescription = document.querySelector('meta[name="description"]');
       if (metaDescription) metaDescription.content = localized(appData.site.description) || "";
       $("brandName").textContent = appData.site.name;
+      const siteInitial = (appData.site.name || "P").trim().charAt(0).toUpperCase() || "P";
+      $("brandMark").textContent = siteInitial;
+      $("profileSymbol").textContent = siteInitial;
+      $("brandTop").setAttribute("aria-label", appData.site.name || "Home");
       $("sideName").textContent = appData.profile.name;
       $("footerName").textContent = appData.site.name;
       $("footerYear").textContent = appData.site.footerYear || new Date().getFullYear();
