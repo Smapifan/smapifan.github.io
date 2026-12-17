@@ -429,9 +429,303 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    /* Premium interface layer */
+    html {
+      font-size: calc(16px * var(--ui-scale, 1));
+      scroll-padding-top: 92px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    .scroll-progress {
+      position: fixed;
+      z-index: 60;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 3px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, var(--accent), #ff8a9b);
+      box-shadow: 0 0 18px var(--accent);
+      pointer-events: none;
+    }
+    .site-header {
+      padding-top: 13px;
+      padding-bottom: 13px;
+      background: rgba(8,8,13,.78);
+      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+    }
+    .brand-mark {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255,255,255,.26), transparent 55%);
+    }
+    .nav-button[aria-current="location"] {
+      color: var(--text);
+      border-color: rgba(255,48,79,.28);
+      background: var(--accent-soft);
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+    .language-menu {
+      border-color: rgba(255,255,255,.13);
+      background: rgba(18,18,26,.96);
+      backdrop-filter: blur(24px);
+    }
+    .hero {
+      min-height: 610px;
+    }
+    .hero-content {
+      animation: hero-enter .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+    .hero-side {
+      border-color: rgba(255,255,255,.13);
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255,48,79,.16), transparent 45%),
+        linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+      box-shadow: 0 28px 90px rgba(0,0,0,.32), 0 0 55px rgba(255,48,79,.07);
+      backdrop-filter: blur(16px);
+    }
+    .profile-symbol {
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-symbol::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.28), transparent 55%);
+      pointer-events: none;
+    }
+    .eyebrow, .section-kicker {
+      padding: 7px 12px;
+      border: 1px solid rgba(255,48,79,.2);
+      border-radius: 999px;
+      background: rgba(255,48,79,.055);
+    }
+    .button {
+      box-shadow: 0 7px 22px rgba(0,0,0,.12);
+    }
+    .button.primary {
+      box-shadow: 0 10px 32px rgba(255,48,79,.22), inset 0 1px 0 rgba(255,255,255,.18);
+    }
+    .button:focus-visible, .nav-button:focus-visible, .language-trigger:focus-visible,
+    .display-settings-toggle:focus-visible, .settings-panel button:focus-visible,
+    .settings-panel input:focus-visible {
+      outline: 2px solid #ff8b9b;
+      outline-offset: 3px;
+    }
+    .about-panel, .project-card, .editor-panel {
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 55px rgba(0,0,0,.13);
+    }
+    .about-panel {
+      border-color: rgba(255,255,255,.11);
+      background: linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.012));
+    }
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 305px), 1fr));
+      gap: 20px;
+    }
+    .project-card {
+      overflow: hidden;
+      min-height: 285px;
+      border-color: rgba(255,255,255,.105);
+    }
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,48,79,.7), transparent);
+      opacity: .6;
+    }
+    .project-card:hover {
+      box-shadow: 0 24px 60px rgba(0,0,0,.25), 0 0 30px rgba(255,48,79,.07);
+    }
+    .project-icon {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 8px 25px rgba(255,48,79,.07);
+    }
+    .tag, .focus-chip {
+      border-color: rgba(255,255,255,.105);
+    }
+    .editor-panel {
+      border-color: rgba(255,48,79,.34);
+      box-shadow: 0 22px 65px rgba(0,0,0,.2), 0 0 45px rgba(255,48,79,.045);
+    }
+    .editor-textarea {
+      border-color: rgba(255,255,255,.12);
+      box-shadow: inset 0 2px 15px rgba(0,0,0,.25);
+    }
+    footer {
+      border-color: rgba(255,255,255,.12);
+    }
+    .display-settings {
+      position: fixed;
+      z-index: 45;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+    .display-settings-toggle {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border: 1px solid rgba(255,96,120,.55);
+      border-radius: 18px;
+      color: white;
+      background: linear-gradient(145deg, rgba(255,48,79,.96), rgba(155,20,51,.96));
+      box-shadow: 0 12px 36px rgba(255,48,79,.25), 0 5px 18px rgba(0,0,0,.35);
+      font-size: 1.35rem;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .display-settings-toggle:hover {
+      transform: translateY(-3px) rotate(8deg);
+      box-shadow: 0 16px 42px rgba(255,48,79,.35), 0 5px 18px rgba(0,0,0,.35);
+    }
+    .settings-panel {
+      width: min(340px, calc(100vw - 28px));
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 20px;
+      background: rgba(17,17,24,.96);
+      box-shadow: 0 24px 80px rgba(0,0,0,.55), 0 0 35px rgba(255,48,79,.08);
+      backdrop-filter: blur(24px);
+      transform-origin: bottom right;
+      animation: settings-enter .18s ease-out both;
+    }
+    .settings-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 19px;
+    }
+    .settings-heading h2 {
+      margin: 0;
+      font-size: 1.13rem;
+      letter-spacing: -.025em;
+    }
+    .settings-close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--muted);
+      background: rgba(255,255,255,.04);
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+    .setting-block { margin: 0 0 19px; }
+    .setting-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: .88rem;
+      font-weight: 750;
+    }
+    .setting-value {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .settings-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .setting-hint {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.5;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      min-height: 43px;
+      padding: 8px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #e6e2eb;
+      font-size: .86rem;
+      cursor: pointer;
+    }
+    .setting-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .settings-reset {
+      width: 100%;
+      min-height: 40px;
+      margin-top: 12px;
+      border: 1px solid rgba(255,48,79,.26);
+      border-radius: 11px;
+      color: #ff9aab;
+      background: rgba(255,48,79,.08);
+      cursor: pointer;
+      font-weight: 750;
+    }
+    .settings-reset:hover { background: rgba(255,48,79,.15); }
+    .compact-ui .hero { min-height: 500px; padding-block: 62px 56px; gap: 38px; }
+    .compact-ui section.content-section { padding-block: 48px; }
+    .compact-ui .project-card { min-height: 245px; padding: 20px; }
+    .compact-ui .about-panel { padding: 25px; }
+    .motion-disabled *, .motion-disabled *::before, .motion-disabled *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+    @keyframes hero-enter {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes settings-enter {
+      from { opacity: 0; transform: translateY(8px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 112px; }
+      .hero { min-height: auto; }
+      .display-settings-toggle { width: 50px; height: 50px; border-radius: 16px; }
+      .settings-panel { padding: 17px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 390px) {
+      .display-settings { right: 12px; bottom: 12px; }
+    }
+
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="site-header">
     <button class="brand" id="brandTop" type="button" aria-label="Smapifan">
       <span class="brand-mark" aria-hidden="true">S.</span>
@@ -536,6 +830,35 @@
     <span>© <span id="footerYear"></span> <span id="footerName">Smapifan</span> · <span data-i18n="footer.note"></span></span>
     <button class="footer-button" type="button" data-scroll="top" data-i18n="footer.top"></button>
   </footer>
+
+  <aside class="display-settings" id="displaySettings">
+    <div class="settings-panel" id="settingsPanel" role="region" data-i18n-aria="ui.panelAria" hidden>
+      <div class="settings-heading">
+        <h2 data-i18n="ui.title"></h2>
+        <button class="settings-close" id="settingsClose" type="button" data-i18n-aria="ui.close" aria-label="Close">×</button>
+      </div>
+      <div class="setting-block">
+        <label class="setting-label-row" for="uiScaleRange">
+          <span data-i18n="ui.scale"></span>
+          <output class="setting-value" id="uiScaleValue" for="uiScaleRange">100%</output>
+        </label>
+        <input id="uiScaleRange" type="range" min="85" max="120" step="5" value="100">
+        <p class="setting-hint" data-i18n="ui.scaleHint"></p>
+      </div>
+      <label class="setting-row" for="uiCompact">
+        <span data-i18n="ui.compact"></span>
+        <input id="uiCompact" type="checkbox">
+      </label>
+      <label class="setting-row" for="uiMotion">
+        <span data-i18n="ui.effects"></span>
+        <input id="uiMotion" type="checkbox" checked>
+      </label>
+      <button class="settings-reset" id="uiReset" type="button" data-i18n="ui.reset"></button>
+    </div>
+    <button class="display-settings-toggle" id="displaySettingsToggle" type="button" aria-expanded="false" aria-controls="settingsPanel" data-i18n-aria="ui.toggleAria" aria-label="Display settings">
+      <span aria-hidden="true">⚙</span>
+    </button>
+  </aside>
 
   <script>
     "use strict";
@@ -847,6 +1170,105 @@
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+
+    const UI_PREFERENCES_KEY = "smapifan.ui.preferences.v1";
+    let uiPreferences = { scale: 100, compact: false, motion: true };
+
+    function applyDisplayPreferences() {
+      const min = Number(appData?.ui?.scale?.min ?? 85);
+      const max = Number(appData?.ui?.scale?.max ?? 120);
+      const step = Number(appData?.ui?.scale?.step ?? 5);
+      const scale = Math.min(max, Math.max(min, Number(uiPreferences.scale) || 100));
+      uiPreferences.scale = Math.round((scale - min) / step) * step + min;
+      document.documentElement.style.setProperty("--ui-scale", String(uiPreferences.scale / 100));
+      document.body.classList.toggle("compact-ui", Boolean(uiPreferences.compact));
+      document.body.classList.toggle("motion-disabled", !uiPreferences.motion);
+      $("uiScaleRange").min = String(min);
+      $("uiScaleRange").max = String(max);
+      $("uiScaleRange").step = String(step);
+      $("uiScaleRange").value = String(uiPreferences.scale);
+      $("uiScaleValue").textContent = uiPreferences.scale + "%";
+      $("uiCompact").checked = Boolean(uiPreferences.compact);
+      $("uiMotion").checked = Boolean(uiPreferences.motion);
+    }
+
+    function saveDisplayPreferences() {
+      try { localStorage.setItem(appData?.ui?.preferencesKey || UI_PREFERENCES_KEY, JSON.stringify(uiPreferences)); }
+      catch (error) { /* Preferences remain active for this page session. */ }
+    }
+
+    function initDisplaySettings() {
+      try {
+        const saved = localStorage.getItem(appData?.ui?.preferencesKey || UI_PREFERENCES_KEY);
+        if (saved) uiPreferences = { ...uiPreferences, ...JSON.parse(saved) };
+      } catch (error) {
+        uiPreferences = { scale: 100, compact: false, motion: true };
+      }
+      applyDisplayPreferences();
+
+      $("displaySettingsToggle").addEventListener("click", () => {
+        const panel = $("settingsPanel");
+        panel.hidden = !panel.hidden;
+        $("displaySettingsToggle").setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) $("uiScaleRange").focus();
+      });
+      $("settingsClose").addEventListener("click", () => {
+        $("settingsPanel").hidden = true;
+        $("displaySettingsToggle").setAttribute("aria-expanded", "false");
+        $("displaySettingsToggle").focus();
+      });
+      $("uiScaleRange").addEventListener("input", (event) => {
+        uiPreferences.scale = Number(event.target.value);
+        applyDisplayPreferences();
+        saveDisplayPreferences();
+      });
+      $("uiCompact").addEventListener("change", (event) => {
+        uiPreferences.compact = event.target.checked;
+        applyDisplayPreferences();
+        saveDisplayPreferences();
+      });
+      $("uiMotion").addEventListener("change", (event) => {
+        uiPreferences.motion = event.target.checked;
+        applyDisplayPreferences();
+        saveDisplayPreferences();
+      });
+      $("uiReset").addEventListener("click", () => {
+        uiPreferences = { scale: 100, compact: false, motion: true };
+        applyDisplayPreferences();
+        saveDisplayPreferences();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !$("settingsPanel").hidden) {
+          $("settingsPanel").hidden = true;
+          $("displaySettingsToggle").setAttribute("aria-expanded", "false");
+          $("displaySettingsToggle").focus();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (!$("displaySettings").contains(event.target) && !$("settingsPanel").hidden) {
+          $("settingsPanel").hidden = true;
+          $("displaySettingsToggle").setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    function updateScrollUi() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+      $("scrollProgress").style.transform = "scaleX(" + Math.min(1, Math.max(0, progress)) + ")";
+      const sections = ["about", "projects", "editor"]
+        .map((id) => $(id))
+        .filter((element) => element && !element.hidden);
+      let active = "";
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 150) active = section.id;
+      }
+      document.querySelectorAll(".main-nav [data-scroll]").forEach((button) => {
+        if (button.dataset.scroll === active && active) button.setAttribute("aria-current", "location");
+        else button.removeAttribute("aria-current");
+      });
+    }
+
     async function initialize() {
       try {
         const response = await fetch(DATA_URL, { cache: "no-store" });
@@ -875,6 +1297,10 @@
         }
 
         render();
+        initDisplaySettings();
+        updateScrollUi();
+        window.addEventListener("scroll", updateScrollUi, { passive: true });
+        window.addEventListener("resize", updateScrollUi);
         $("languageTrigger").addEventListener("click", () => {
           if ($("languageMenu").hidden) openLanguageMenu();
           else closeLanguageMenu(false);
