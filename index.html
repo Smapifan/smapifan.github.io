@@ -711,6 +711,43 @@
       from { opacity: 0; transform: translateY(8px) scale(.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 9px;
+      min-height: 40px;
+      margin-top: 18px;
+      padding: 8px 13px;
+      border: 1px solid rgba(255,48,79,.32);
+      border-radius: 11px;
+      color: #fff;
+      background: rgba(255,48,79,.10);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 750;
+      transition: background .18s ease, transform .18s ease, border-color .18s ease;
+    }
+    .project-link::after { content: "↗"; color: var(--accent); }
+    .project-link:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: rgba(255,48,79,.18);
+    }
+    .scale-mode-select {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      color: var(--text);
+      background: #111119;
+    }
+    .scale-range-label { margin-top: 13px; font-size: .78rem; color: var(--muted); }
+    .scale-range-label #uiScaleModeState { color: var(--accent); font-weight: 700; }
+    #uiScaleRange:disabled { opacity: .38; cursor: not-allowed; }
+
     @media (max-width: 760px) {
       html { scroll-padding-top: 112px; }
       .hero { min-height: auto; }
@@ -736,7 +773,7 @@
       <nav class="main-nav" data-i18n-aria="aria.navigation">
         <button class="nav-button" type="button" data-scroll="about" data-i18n="nav.about"></button>
         <button class="nav-button" type="button" data-scroll="projects" data-i18n="nav.projects"></button>
-        <button class="nav-button editor-nav" type="button" id="editorNav" aria-expanded="false" aria-controls="editor" data-i18n="nav.editor"></button>
+        <a class="nav-button editor-nav" href="./editor.html" data-i18n="nav.editor"></a>
       </nav>
 
       <div class="language-picker" id="languagePicker">
@@ -797,32 +834,6 @@
         <div class="projects-grid" id="projectsGrid"></div>
       </section>
 
-      <section class="content-section editor-section" id="editor" hidden>
-        <div class="section-heading">
-          <div class="section-kicker" data-i18n="editor.kicker"></div>
-          <h2 data-i18n="editor.title"></h2>
-          <p class="section-description" data-i18n="editor.description"></p>
-        </div>
-        <div class="editor-panel">
-          <div class="editor-notice">
-            <div class="notice-mark" aria-hidden="true">i</div>
-            <div class="notice-copy">
-              <strong data-i18n="editor.privacyTitle"></strong>
-              <p data-i18n="editor.privacyText"></p>
-            </div>
-          </div>
-          <label class="editor-label" for="dataEditor" data-i18n="editor.jsonLabel"></label>
-          <textarea class="editor-textarea" id="dataEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-          <div class="editor-toolbar">
-            <button class="button" type="button" id="validateButton" data-i18n="editor.validate"></button>
-            <button class="button primary" type="button" id="applyButton" data-i18n="editor.apply"></button>
-            <button class="button" type="button" id="downloadButton" data-i18n="editor.download"></button>
-            <button class="button" type="button" id="restoreButton" data-i18n="editor.restore"></button>
-          </div>
-          <p class="editor-status" id="editorStatus" role="status" aria-live="polite"></p>
-          <p class="editor-hint" data-i18n="editor.parseHint"></p>
-        </div>
-      </section>
     </div>
   </main>
 
@@ -838,9 +849,17 @@
         <button class="settings-close" id="settingsClose" type="button" data-i18n-aria="ui.close" aria-label="Close">×</button>
       </div>
       <div class="setting-block">
-        <label class="setting-label-row" for="uiScaleRange">
-          <span data-i18n="ui.scale"></span>
+        <label class="setting-label-row" for="uiScaleMode">
+          <span data-i18n="ui.scaleMode"></span>
           <output class="setting-value" id="uiScaleValue" for="uiScaleRange">100%</output>
+        </label>
+        <select class="scale-mode-select" id="uiScaleMode">
+          <option value="auto" data-i18n="ui.scaleAuto"></option>
+          <option value="manual" data-i18n="ui.scaleManual"></option>
+        </select>
+        <label class="setting-label-row scale-range-label" for="uiScaleRange">
+          <span data-i18n="ui.scale"></span>
+          <span id="uiScaleModeState"></span>
         </label>
         <input id="uiScaleRange" type="range" min="85" max="120" step="5" value="100">
         <p class="setting-hint" data-i18n="ui.scaleHint"></p>
@@ -867,7 +886,6 @@
     let serverData = null;
     let appData = null;
     let currentLanguage = "de";
-    let editorIsOpen = false;
 
     const $ = (id) => document.getElementById(id);
     const clone = (value) => JSON.parse(JSON.stringify(value));
@@ -907,7 +925,7 @@
       for (const language of value.site.languages) {
         if (!language.code || !value.i18n[language.code]) throw new Error("languagePack");
         const pack = value.i18n[language.code];
-        if (!readPath(pack, "nav.about") || !readPath(pack, "nav.projects") || !readPath(pack, "editor.title")) throw new Error("translation");
+        if (!readPath(pack, "nav.about") || !readPath(pack, "nav.projects") || !readPath(pack, "hero.title") || !readPath(pack, "project.open")) throw new Error("translation");
       }
       for (const project of value.projects) {
         if (!project.id || !project.name || !project.description || !project.category || !project.status || !Array.isArray(project.tags)) throw new Error("project");
@@ -934,6 +952,23 @@
         chip.textContent = item;
         target.appendChild(chip);
       });
+    }
+
+
+    function safeProjectUrl(value) {
+      if (typeof value !== "string" || !value.trim()) return null;
+      const href = value.trim();
+      if (/^https?:\/\//i.test(href)) {
+        try {
+          const parsed = new URL(href);
+          return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
+        } catch (error) {
+          return null;
+        }
+      }
+      // Permit same-site relative paths, but reject protocol-relative and executable URLs.
+      if (href.startsWith("//") || /^[a-z][a-z0-9+.-]*:/i.test(href)) return null;
+      return href;
     }
 
     function renderProjects() {
@@ -988,6 +1023,19 @@
         });
 
         card.append(top, category, name, description, tags);
+
+        const projectUrl = safeProjectUrl(project.url);
+        if (projectUrl) {
+          const projectLink = document.createElement("a");
+          projectLink.className = "project-link";
+          projectLink.href = projectUrl;
+          projectLink.textContent = localized(project.linkLabel) || translate("project.open");
+          if (/^https?:\/\//i.test(projectUrl)) {
+            projectLink.target = "_blank";
+            projectLink.rel = "noopener noreferrer";
+          }
+          card.appendChild(projectLink);
+        }
         target.appendChild(card);
       });
     }
@@ -1078,94 +1126,6 @@
       $("editor").hidden = !editorIsOpen;
     }
 
-    function toggleEditor(force) {
-      editorIsOpen = typeof force === "boolean" ? force : !editorIsOpen;
-      $("editor").hidden = !editorIsOpen;
-      $("editorNav").setAttribute("aria-expanded", String(editorIsOpen));
-      if (editorIsOpen) {
-        $("dataEditor").value = JSON.stringify(appData, null, 2);
-        $("editorStatus").textContent = translate("editor.ready");
-        $("editorStatus").className = "editor-status";
-        $("editor").scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }
-
-    function setEditorStatus(message, kind) {
-      $("editorStatus").textContent = message;
-      $("editorStatus").className = "editor-status" + (kind ? " " + kind : "");
-    }
-
-    function getEditorCandidate() {
-      const candidate = JSON.parse($("dataEditor").value);
-      validateData(candidate);
-      return candidate;
-    }
-
-    function validateEditor() {
-      try {
-        getEditorCandidate();
-        setEditorStatus(translate("editor.valid"), "success");
-        return true;
-      } catch (error) {
-        setEditorStatus(translate("editor.invalid") + " " + translate("editor.parseHint"), "error");
-        return false;
-      }
-    }
-
-    function applyEditor() {
-      try {
-        const candidate = getEditorCandidate();
-        appData = candidate;
-        if (!appData.site.languages.some((item) => item.code === currentLanguage)) {
-          currentLanguage = appData.site.defaultLanguage;
-        }
-        try {
-          const key = appData.editor && appData.editor.localStorageKey ? appData.editor.localStorageKey : "smapifan.data.override";
-          localStorage.setItem(key, JSON.stringify(appData));
-        } catch (storageError) {
-          // The current page still updates if browser storage is disabled.
-        }
-        render();
-        $("dataEditor").value = JSON.stringify(appData, null, 2);
-        setEditorStatus(translate("editor.applied"), "success");
-      } catch (error) {
-        setEditorStatus(translate("editor.invalid") + " " + translate("editor.parseHint"), "error");
-      }
-    }
-
-    function downloadData() {
-      try {
-        const candidate = getEditorCandidate();
-        const json = JSON.stringify(candidate, null, 2) + "\n";
-        const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "Data.json";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-        setEditorStatus(translate("editor.valid"), "success");
-      } catch (error) {
-        setEditorStatus(translate("editor.invalid") + " " + translate("editor.parseHint"), "error");
-      }
-    }
-
-    function restoreServerData() {
-      appData = clone(serverData);
-      currentLanguage = appData.site.defaultLanguage;
-      try {
-        const key = serverData.editor && serverData.editor.localStorageKey ? serverData.editor.localStorageKey : "smapifan.data.override";
-        localStorage.removeItem(key);
-      } catch (storageError) {
-        // Restoring the in-memory copy still works without browser storage.
-      }
-      render();
-      $("dataEditor").value = JSON.stringify(appData, null, 2);
-      setEditorStatus(translate("editor.resetDone"), "success");
-    }
-
     function scrollToSection(id) {
       const target = $(id);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1173,31 +1133,52 @@
 
 
     const UI_PREFERENCES_KEY = "smapifan.ui.preferences.v1";
-    let uiPreferences = { scale: 100, compact: false, motion: true };
+    let uiPreferences = { mode: "auto", scale: 100, compact: false, motion: true };
 
     function getDefaultUiPreferences() {
       const config = appData && appData.ui ? appData.ui : {};
       return {
+        mode: config.scale && config.scale.modeDefault === "manual" ? "manual" : "auto",
         scale: Number(config.scale && config.scale.default != null ? config.scale.default : 100),
         compact: Boolean(config.compactByDefault),
         motion: config.motionByDefault !== false
       };
     }
 
+    function calculateAutomaticScale() {
+      const config = appData?.ui?.scale || {};
+      const automatic = config.auto || {};
+      const min = Number(automatic.min ?? 90);
+      const max = Number(automatic.max ?? 108);
+      const minWidth = Number(automatic.referenceMinWidth ?? 360);
+      const maxWidth = Number(automatic.referenceMaxWidth ?? 1600);
+      const width = Math.min(maxWidth, Math.max(minWidth, window.innerWidth));
+      const ratio = maxWidth === minWidth ? 0.5 : (width - minWidth) / (maxWidth - minWidth);
+      return Math.round((min + ratio * (max - min)) * 10) / 10;
+    }
+
     function applyDisplayPreferences() {
-      const min = Number(appData?.ui?.scale?.min ?? 85);
-      const max = Number(appData?.ui?.scale?.max ?? 120);
-      const step = Number(appData?.ui?.scale?.step ?? 5);
-      const scale = Math.min(max, Math.max(min, Number(uiPreferences.scale) || 100));
-      uiPreferences.scale = Math.round((scale - min) / step) * step + min;
-      document.documentElement.style.setProperty("--ui-scale", String(uiPreferences.scale / 100));
+      const config = appData?.ui?.scale || {};
+      const min = Number(config.min ?? 85);
+      const max = Number(config.max ?? 120);
+      const step = Number(config.step ?? 5);
+      const manual = Math.min(max, Math.max(min, Number(uiPreferences.scale) || 100));
+      uiPreferences.scale = Math.round((manual - min) / step) * step + min;
+      const autoScale = calculateAutomaticScale();
+      const effectiveScale = uiPreferences.mode === "manual" ? uiPreferences.scale : autoScale;
+
+      document.documentElement.style.setProperty("--ui-scale", String(effectiveScale / 100));
       document.body.classList.toggle("compact-ui", Boolean(uiPreferences.compact));
       document.body.classList.toggle("motion-disabled", !uiPreferences.motion);
+
+      $("uiScaleMode").value = uiPreferences.mode;
       $("uiScaleRange").min = String(min);
       $("uiScaleRange").max = String(max);
       $("uiScaleRange").step = String(step);
       $("uiScaleRange").value = String(uiPreferences.scale);
-      $("uiScaleValue").textContent = uiPreferences.scale + "%";
+      $("uiScaleRange").disabled = uiPreferences.mode !== "manual";
+      $("uiScaleValue").textContent = Math.round(effectiveScale) + "%";
+      $("uiScaleModeState").textContent = uiPreferences.mode === "manual" ? translate("ui.scaleManual") : translate("ui.scaleAutoValue");
       $("uiCompact").checked = Boolean(uiPreferences.compact);
       $("uiMotion").checked = Boolean(uiPreferences.motion);
     }
@@ -1228,11 +1209,20 @@
         $("displaySettingsToggle").setAttribute("aria-expanded", "false");
         $("displaySettingsToggle").focus();
       });
-      $("uiScaleRange").addEventListener("input", (event) => {
-        uiPreferences.scale = Number(event.target.value);
+      $("uiScaleMode").addEventListener("change", (event) => {
+        uiPreferences.mode = event.target.value === "manual" ? "manual" : "auto";
         applyDisplayPreferences();
         saveDisplayPreferences();
       });
+      $("uiScaleRange").addEventListener("input", (event) => {
+        uiPreferences.scale = Number(event.target.value);
+        uiPreferences.mode = "manual";
+        applyDisplayPreferences();
+        saveDisplayPreferences();
+      });
+      window.addEventListener("resize", () => {
+        if (uiPreferences.mode === "auto") applyDisplayPreferences();
+      }, { passive: true });
       $("uiCompact").addEventListener("change", (event) => {
         uiPreferences.compact = event.target.checked;
         applyDisplayPreferences();
@@ -1267,7 +1257,7 @@
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
       $("scrollProgress").style.transform = "scaleX(" + Math.min(1, Math.max(0, progress)) + ")";
-      const sections = ["about", "projects", "editor"]
+      const sections = ["about", "projects"]
         .map((id) => $(id))
         .filter((element) => element && !element.hidden);
       let active = "";
@@ -1353,12 +1343,6 @@
         });
 
         $("brandTop").addEventListener("click", () => scrollToSection("top"));
-        $("editorNav").addEventListener("click", () => toggleEditor());
-        $("validateButton").addEventListener("click", validateEditor);
-        $("applyButton").addEventListener("click", applyEditor);
-        $("downloadButton").addEventListener("click", downloadData);
-        $("restoreButton").addEventListener("click", restoreServerData);
-        $("dataEditor").addEventListener("input", () => setEditorStatus(translate("editor.ready"), ""));
       } catch (error) {
         document.body.textContent = "Data.json konnte nicht geladen werden / Data.json could not be loaded.";
       }
