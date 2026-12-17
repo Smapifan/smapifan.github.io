@@ -318,7 +318,7 @@
     "de": {
       "nav.about": "Über mich",
       "nav.projects": "Projekte",
-      "nav.editor": "Data-Editor",
+      "nav.editor": "Editor öffnen",
       "language.label": "Sprache",
       "language.aria": "Sprache auswählen",
       "hero.eyebrow": "Unabhängiger Entwickler · Smapifan",
@@ -370,12 +370,17 @@
       "ui.reset": "Anzeige zurücksetzen",
       "ui.close": "Einstellungen schließen",
       "ui.panelAria": "Anzeigeeinstellungen",
-      "ui.toggleAria": "Anzeigeeinstellungen öffnen"
+      "ui.toggleAria": "Anzeigeeinstellungen öffnen",
+      "project.open": "Projekt öffnen",
+      "ui.scaleMode": "Skalierungsmodus",
+      "ui.scaleAuto": "Automatisch",
+      "ui.scaleManual": "Manuell",
+      "ui.scaleAutoValue": "Automatisch angepasst"
     },
     "en": {
       "nav.about": "About",
       "nav.projects": "Projects",
-      "nav.editor": "Data editor",
+      "nav.editor": "Open editor",
       "language.label": "Language",
       "language.aria": "Choose language",
       "hero.eyebrow": "Independent developer · Smapifan",
@@ -427,12 +432,17 @@
       "ui.reset": "Reset display",
       "ui.close": "Close settings",
       "ui.panelAria": "Display settings",
-      "ui.toggleAria": "Open display settings"
+      "ui.toggleAria": "Open display settings",
+      "project.open": "Open project",
+      "ui.scaleMode": "Scaling mode",
+      "ui.scaleAuto": "Automatic",
+      "ui.scaleManual": "Manual",
+      "ui.scaleAutoValue": "Automatically adjusted"
     },
     "es": {
       "nav.about": "Sobre mí",
       "nav.projects": "Proyectos",
-      "nav.editor": "Editor de datos",
+      "nav.editor": "Abrir editor",
       "language.label": "Idioma",
       "language.aria": "Elegir idioma",
       "hero.eyebrow": "Desarrollador independiente · Smapifan",
@@ -484,12 +494,17 @@
       "ui.reset": "Restablecer pantalla",
       "ui.close": "Cerrar ajustes",
       "ui.panelAria": "Ajustes de pantalla",
-      "ui.toggleAria": "Abrir ajustes de pantalla"
+      "ui.toggleAria": "Abrir ajustes de pantalla",
+      "project.open": "Abrir proyecto",
+      "ui.scaleMode": "Modo de escala",
+      "ui.scaleAuto": "Automático",
+      "ui.scaleManual": "Manual",
+      "ui.scaleAutoValue": "Ajustado automáticamente"
     },
     "fr": {
       "nav.about": "À propos",
       "nav.projects": "Projets",
-      "nav.editor": "Éditeur de données",
+      "nav.editor": "Ouvrir l’éditeur",
       "language.label": "Langue",
       "language.aria": "Choisir la langue",
       "hero.eyebrow": "Développeur indépendant · Smapifan",
@@ -541,12 +556,17 @@
       "ui.reset": "Réinitialiser l’affichage",
       "ui.close": "Fermer les réglages",
       "ui.panelAria": "Paramètres d’affichage",
-      "ui.toggleAria": "Ouvrir les paramètres d’affichage"
+      "ui.toggleAria": "Ouvrir les paramètres d’affichage",
+      "project.open": "Ouvrir le projet",
+      "ui.scaleMode": "Mode de mise à l’échelle",
+      "ui.scaleAuto": "Automatique",
+      "ui.scaleManual": "Manuel",
+      "ui.scaleAutoValue": "Ajusté automatiquement"
     },
     "it": {
       "nav.about": "Chi sono",
       "nav.projects": "Progetti",
-      "nav.editor": "Editor dati",
+      "nav.editor": "Apri editor",
       "language.label": "Lingua",
       "language.aria": "Scegli la lingua",
       "hero.eyebrow": "Sviluppatore indipendente · Smapifan",
@@ -598,12 +618,17 @@
       "ui.reset": "Ripristina visualizzazione",
       "ui.close": "Chiudi impostazioni",
       "ui.panelAria": "Impostazioni schermo",
-      "ui.toggleAria": "Apri impostazioni schermo"
+      "ui.toggleAria": "Apri impostazioni schermo",
+      "project.open": "Apri progetto",
+      "ui.scaleMode": "Modalità di ridimensionamento",
+      "ui.scaleAuto": "Automatico",
+      "ui.scaleManual": "Manuale",
+      "ui.scaleAutoValue": "Adattato automaticamente"
     },
     "pt": {
       "nav.about": "Sobre mim",
       "nav.projects": "Projetos",
-      "nav.editor": "Editor de dados",
+      "nav.editor": "Abrir editor",
       "language.label": "Idioma",
       "language.aria": "Escolher idioma",
       "hero.eyebrow": "Programador independente · Smapifan",
@@ -655,12 +680,17 @@
       "ui.reset": "Repor visualização",
       "ui.close": "Fechar definições",
       "ui.panelAria": "Definições de visualização",
-      "ui.toggleAria": "Abrir definições de visualização"
+      "ui.toggleAria": "Abrir definições de visualização",
+      "project.open": "Abrir projeto",
+      "ui.scaleMode": "Modo de escala",
+      "ui.scaleAuto": "Automático",
+      "ui.scaleManual": "Manual",
+      "ui.scaleAutoValue": "Ajustado automaticamente"
     },
     "ja": {
       "nav.about": "プロフィール",
       "nav.projects": "プロジェクト",
-      "nav.editor": "データエディター",
+      "nav.editor": "エディターを開く",
       "language.label": "言語",
       "language.aria": "言語を選択",
       "hero.eyebrow": "個人開発者 · Smapifan",
@@ -712,12 +742,17 @@
       "ui.reset": "表示設定をリセット",
       "ui.close": "設定を閉じる",
       "ui.panelAria": "表示設定",
-      "ui.toggleAria": "表示設定を開く"
+      "ui.toggleAria": "表示設定を開く",
+      "project.open": "プロジェクトを開く",
+      "ui.scaleMode": "拡大縮小モード",
+      "ui.scaleAuto": "自動",
+      "ui.scaleManual": "手動",
+      "ui.scaleAutoValue": "自動調整済み"
     },
     "zh": {
       "nav.about": "关于我",
       "nav.projects": "项目",
-      "nav.editor": "数据编辑器",
+      "nav.editor": "打开编辑器",
       "language.label": "语言",
       "language.aria": "选择语言",
       "hero.eyebrow": "独立开发者 · Smapifan",
@@ -769,12 +804,17 @@
       "ui.reset": "重置显示设置",
       "ui.close": "关闭设置",
       "ui.panelAria": "显示设置",
-      "ui.toggleAria": "打开显示设置"
+      "ui.toggleAria": "打开显示设置",
+      "project.open": "打开项目",
+      "ui.scaleMode": "缩放模式",
+      "ui.scaleAuto": "自动",
+      "ui.scaleManual": "手动",
+      "ui.scaleAutoValue": "已自动调整"
     },
     "ru": {
       "nav.about": "Обо мне",
       "nav.projects": "Проекты",
-      "nav.editor": "Редактор данных",
+      "nav.editor": "Открыть редактор",
       "language.label": "Язык",
       "language.aria": "Выбрать язык",
       "hero.eyebrow": "Независимый разработчик · Smapifan",
@@ -826,19 +866,33 @@
       "ui.reset": "Сбросить настройки вида",
       "ui.close": "Закрыть настройки",
       "ui.panelAria": "Настройки отображения",
-      "ui.toggleAria": "Открыть настройки отображения"
+      "ui.toggleAria": "Открыть настройки отображения",
+      "project.open": "Открыть проект",
+      "ui.scaleMode": "Режим масштабирования",
+      "ui.scaleAuto": "Автоматически",
+      "ui.scaleManual": "Вручную",
+      "ui.scaleAutoValue": "Масштаб настроен автоматически"
     }
   },
   "editor": {
     "localStorageKey": "smapifan.data.override.v2",
-    "allowBrowserOverride": true
+    "allowBrowserOverride": true,
+    "page": "editor.html",
+    "allowExternalLinks": true
   },
   "ui": {
     "scale": {
       "min": 85,
       "max": 120,
       "step": 5,
-      "default": 100
+      "default": 100,
+      "modeDefault": "auto",
+      "auto": {
+        "min": 90,
+        "max": 108,
+        "referenceMinWidth": 360,
+        "referenceMaxWidth": 1600
+      }
     },
     "compactByDefault": false,
     "motionByDefault": true,
