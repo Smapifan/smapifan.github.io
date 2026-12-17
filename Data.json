@@ -2,7 +2,17 @@
   "schemaVersion": 2,
   "site": {
     "name": "Smapifan",
-    "title": "Smapifan — Portfolio",
+    "title": {
+      "de": "Smapifan — Portfolio",
+      "en": "Smapifan — Portfolio",
+      "es": "Smapifan — Portafolio",
+      "fr": "Smapifan — Portfolio",
+      "it": "Smapifan — Portfolio",
+      "pt": "Smapifan — Portfólio",
+      "ja": "Smapifan — ポートフォリオ",
+      "zh": "Smapifan — 作品集",
+      "ru": "Smapifan — Портфолио"
+    },
     "defaultLanguage": "de",
     "languages": [
       {
@@ -50,7 +60,18 @@
         "name": "Русский",
         "flag": "🇷🇺"
       }
-    ]
+    ],
+    "description": {
+      "de": "Das Portfolio von Smapifan: eigene Software, Engines, Spiele, Tools und Mods.",
+      "en": "The portfolio of Smapifan: custom software, engines, games, tools and mods.",
+      "es": "El portafolio de Smapifan: software, motores, juegos, herramientas y mods propios.",
+      "fr": "Le portfolio de Smapifan : logiciels, moteurs, jeux, outils et mods personnels.",
+      "it": "Il portfolio di Smapifan: software, motori, giochi, strumenti e mod personali.",
+      "pt": "O portfólio de Smapifan: software, motores, jogos, ferramentas e mods próprios.",
+      "ja": "Smapifan のポートフォリオ。自作ソフトウェア、エンジン、ゲーム、ツール、MOD を紹介します。",
+      "zh": "Smapifan 的作品集：自制软件、引擎、游戏、工具和模组。",
+      "ru": "Портфолио Smapifan: собственное ПО, движки, игры, инструменты и моды."
+    }
   },
   "theme": {
     "--bg": "#09090d",
@@ -334,7 +355,9 @@
       "project.tags": "Technologien",
       "errors.loadData": "Data.json konnte nicht geladen werden. Prüfe, ob die Datei im Repository-Hauptverzeichnis liegt.",
       "errors.noProjects": "Noch keine Projekte eingetragen.",
-      "errors.invalidData": "Die Datenstruktur ist unvollständig. Prüfe site, profile, projects und i18n."
+      "errors.invalidData": "Die Datenstruktur ist unvollständig. Prüfe site, profile, projects und i18n.",
+      "aria.navigation": "Hauptnavigation",
+      "aria.profileCard": "Profilkarte"
     },
     "en": {
       "nav.about": "About",
@@ -379,7 +402,9 @@
       "project.tags": "Technologies",
       "errors.loadData": "Could not load Data.json. Make sure the file is in the repository root.",
       "errors.noProjects": "No projects have been added yet.",
-      "errors.invalidData": "The data structure is incomplete. Check site, profile, projects and i18n."
+      "errors.invalidData": "The data structure is incomplete. Check site, profile, projects and i18n.",
+      "aria.navigation": "Main navigation",
+      "aria.profileCard": "Profile card"
     },
     "es": {
       "nav.about": "Sobre mí",
@@ -424,7 +449,9 @@
       "project.tags": "Tecnologías",
       "errors.loadData": "No se pudo cargar Data.json. Comprueba que esté en la raíz del repositorio.",
       "errors.noProjects": "Todavía no hay proyectos.",
-      "errors.invalidData": "La estructura de datos está incompleta. Revisa site, profile, projects e i18n."
+      "errors.invalidData": "La estructura de datos está incompleta. Revisa site, profile, projects e i18n.",
+      "aria.navigation": "Navegación principal",
+      "aria.profileCard": "Tarjeta de perfil"
     },
     "fr": {
       "nav.about": "À propos",
@@ -469,7 +496,9 @@
       "project.tags": "Technologies",
       "errors.loadData": "Impossible de charger Data.json. Vérifie que le fichier se trouve à la racine du dépôt.",
       "errors.noProjects": "Aucun projet n’a encore été ajouté.",
-      "errors.invalidData": "La structure des données est incomplète. Vérifie site, profile, projects et i18n."
+      "errors.invalidData": "La structure des données est incomplète. Vérifie site, profile, projects et i18n.",
+      "aria.navigation": "Navigation principale",
+      "aria.profileCard": "Carte de profil"
     },
     "it": {
       "nav.about": "Chi sono",
@@ -514,7 +543,9 @@
       "project.tags": "Tecnologie",
       "errors.loadData": "Impossibile caricare Data.json. Assicurati che si trovi nella cartella principale del repository.",
       "errors.noProjects": "Nessun progetto aggiunto.",
-      "errors.invalidData": "La struttura dei dati è incompleta. Controlla site, profile, projects e i18n."
+      "errors.invalidData": "La struttura dei dati è incompleta. Controlla site, profile, projects e i18n.",
+      "aria.navigation": "Navigazione principale",
+      "aria.profileCard": "Scheda profilo"
     },
     "pt": {
       "nav.about": "Sobre mim",
@@ -559,7 +590,9 @@
       "project.tags": "Tecnologias",
       "errors.loadData": "Não foi possível carregar Data.json. Verifica se o ficheiro está na raiz do repositório.",
       "errors.noProjects": "Ainda não existem projetos.",
-      "errors.invalidData": "A estrutura de dados está incompleta. Verifica site, profile, projects e i18n."
+      "errors.invalidData": "A estrutura de dados está incompleta. Verifica site, profile, projects e i18n.",
+      "aria.navigation": "Navegação principal",
+      "aria.profileCard": "Cartão de perfil"
     },
     "ja": {
       "nav.about": "プロフィール",
@@ -604,7 +637,9 @@
       "project.tags": "技術",
       "errors.loadData": "Data.json を読み込めません。リポジトリのルートにあるか確認してください。",
       "errors.noProjects": "プロジェクトはまだありません。",
-      "errors.invalidData": "データ構造が不完全です。site、profile、projects、i18n を確認してください。"
+      "errors.invalidData": "データ構造が不完全です。site、profile、projects、i18n を確認してください。",
+      "aria.navigation": "メインナビゲーション",
+      "aria.profileCard": "プロフィールカード"
     },
     "zh": {
       "nav.about": "关于我",
@@ -649,7 +684,9 @@
       "project.tags": "技术",
       "errors.loadData": "无法加载 Data.json。请确认文件位于仓库根目录。",
       "errors.noProjects": "尚未添加项目。",
-      "errors.invalidData": "数据结构不完整。请检查 site、profile、projects 和 i18n。"
+      "errors.invalidData": "数据结构不完整。请检查 site、profile、projects 和 i18n。",
+      "aria.navigation": "主导航",
+      "aria.profileCard": "个人资料卡"
     },
     "ru": {
       "nav.about": "Обо мне",
@@ -694,7 +731,9 @@
       "project.tags": "Технологии",
       "errors.loadData": "Не удалось загрузить Data.json. Убедись, что файл находится в корне репозитория.",
       "errors.noProjects": "Проекты пока не добавлены.",
-      "errors.invalidData": "Структура данных неполная. Проверь site, profile, projects и i18n."
+      "errors.invalidData": "Структура данных неполная. Проверь site, profile, projects и i18n.",
+      "aria.navigation": "Основная навигация",
+      "aria.profileCard": "Карточка профиля"
     }
   },
   "editor": {
