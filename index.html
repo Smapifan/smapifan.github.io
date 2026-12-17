@@ -1072,6 +1072,7 @@
       renderProjects();
       renderLanguageMenu();
       applyTheme();
+      applyDisplayPreferences();
 
       $("editorNav").setAttribute("aria-expanded", String(editorIsOpen));
       $("editor").hidden = !editorIsOpen;
@@ -1174,6 +1175,15 @@
     const UI_PREFERENCES_KEY = "smapifan.ui.preferences.v1";
     let uiPreferences = { scale: 100, compact: false, motion: true };
 
+    function getDefaultUiPreferences() {
+      const config = appData && appData.ui ? appData.ui : {};
+      return {
+        scale: Number(config.scale && config.scale.default != null ? config.scale.default : 100),
+        compact: Boolean(config.compactByDefault),
+        motion: config.motionByDefault !== false
+      };
+    }
+
     function applyDisplayPreferences() {
       const min = Number(appData?.ui?.scale?.min ?? 85);
       const max = Number(appData?.ui?.scale?.max ?? 120);
@@ -1198,11 +1208,12 @@
     }
 
     function initDisplaySettings() {
+      uiPreferences = getDefaultUiPreferences();
       try {
         const saved = localStorage.getItem(appData?.ui?.preferencesKey || UI_PREFERENCES_KEY);
         if (saved) uiPreferences = { ...uiPreferences, ...JSON.parse(saved) };
       } catch (error) {
-        uiPreferences = { scale: 100, compact: false, motion: true };
+        uiPreferences = getDefaultUiPreferences();
       }
       applyDisplayPreferences();
 
@@ -1233,7 +1244,7 @@
         saveDisplayPreferences();
       });
       $("uiReset").addEventListener("click", () => {
-        uiPreferences = { scale: 100, compact: false, motion: true };
+        uiPreferences = getDefaultUiPreferences();
         applyDisplayPreferences();
         saveDisplayPreferences();
       });
