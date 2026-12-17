@@ -550,7 +550,14 @@
     const clone = (value) => JSON.parse(JSON.stringify(value));
 
     function readPath(object, path) {
-      return path.split(".").reduce((value, part) => value && value[part] !== undefined ? value[part] : undefined, object);
+      if (!object || typeof object !== "object") return undefined;
+      // Data.json stores translation keys such as "nav.about" as literal keys.
+      // Keep nested-path support as a fallback for future structured data.
+      if (Object.prototype.hasOwnProperty.call(object, path)) return object[path];
+      return path.split(".").reduce((value, part) => {
+        if (!value || typeof value !== "object") return undefined;
+        return Object.prototype.hasOwnProperty.call(value, part) ? value[part] : undefined;
+      }, object);
     }
 
     function translate(key) {
