@@ -81,7 +81,10 @@
     "--accent-soft": "rgba(255,48,79,.14)",
     "--text": "#f4f2f5",
     "--muted": "#a5a1ad",
-    "--border": "rgba(255,255,255,.09)"
+    "--border": "rgba(255,255,255,.09)",
+    "--accent-bright": "#ff7187",
+    "--accent-deep": "#a91635",
+    "--surface-glass": "rgba(22,22,31,.78)"
   },
   "profile": {
     "name": "Smapifan",
@@ -357,7 +360,17 @@
       "errors.noProjects": "Noch keine Projekte eingetragen.",
       "errors.invalidData": "Die Datenstruktur ist unvollständig. Prüfe site, profile, projects und i18n.",
       "aria.navigation": "Hauptnavigation",
-      "aria.profileCard": "Profilkarte"
+      "aria.profileCard": "Profilkarte",
+      "ui.settings": "Anzeige",
+      "ui.title": "Oberfläche anpassen",
+      "ui.scale": "UI-Größe",
+      "ui.scaleHint": "Skaliert Schrift, Abstände und Komponenten der gesamten Seite.",
+      "ui.compact": "Kompaktes Layout",
+      "ui.effects": "Animationen und Effekte",
+      "ui.reset": "Anzeige zurücksetzen",
+      "ui.close": "Einstellungen schließen",
+      "ui.panelAria": "Anzeigeeinstellungen",
+      "ui.toggleAria": "Anzeigeeinstellungen öffnen"
     },
     "en": {
       "nav.about": "About",
@@ -404,7 +417,17 @@
       "errors.noProjects": "No projects have been added yet.",
       "errors.invalidData": "The data structure is incomplete. Check site, profile, projects and i18n.",
       "aria.navigation": "Main navigation",
-      "aria.profileCard": "Profile card"
+      "aria.profileCard": "Profile card",
+      "ui.settings": "Display",
+      "ui.title": "Customize interface",
+      "ui.scale": "UI scale",
+      "ui.scaleHint": "Scales typography, spacing and components across the page.",
+      "ui.compact": "Compact layout",
+      "ui.effects": "Animations and effects",
+      "ui.reset": "Reset display",
+      "ui.close": "Close settings",
+      "ui.panelAria": "Display settings",
+      "ui.toggleAria": "Open display settings"
     },
     "es": {
       "nav.about": "Sobre mí",
@@ -451,7 +474,17 @@
       "errors.noProjects": "Todavía no hay proyectos.",
       "errors.invalidData": "La estructura de datos está incompleta. Revisa site, profile, projects e i18n.",
       "aria.navigation": "Navegación principal",
-      "aria.profileCard": "Tarjeta de perfil"
+      "aria.profileCard": "Tarjeta de perfil",
+      "ui.settings": "Pantalla",
+      "ui.title": "Personalizar interfaz",
+      "ui.scale": "Tamaño de la interfaz",
+      "ui.scaleHint": "Ajusta el texto, los espacios y los componentes de toda la página.",
+      "ui.compact": "Diseño compacto",
+      "ui.effects": "Animaciones y efectos",
+      "ui.reset": "Restablecer pantalla",
+      "ui.close": "Cerrar ajustes",
+      "ui.panelAria": "Ajustes de pantalla",
+      "ui.toggleAria": "Abrir ajustes de pantalla"
     },
     "fr": {
       "nav.about": "À propos",
@@ -498,7 +531,17 @@
       "errors.noProjects": "Aucun projet n’a encore été ajouté.",
       "errors.invalidData": "La structure des données est incomplète. Vérifie site, profile, projects et i18n.",
       "aria.navigation": "Navigation principale",
-      "aria.profileCard": "Carte de profil"
+      "aria.profileCard": "Carte de profil",
+      "ui.settings": "Affichage",
+      "ui.title": "Personnaliser l’interface",
+      "ui.scale": "Échelle de l’interface",
+      "ui.scaleHint": "Adapte les textes, les espacements et les composants de toute la page.",
+      "ui.compact": "Disposition compacte",
+      "ui.effects": "Animations et effets",
+      "ui.reset": "Réinitialiser l’affichage",
+      "ui.close": "Fermer les réglages",
+      "ui.panelAria": "Paramètres d’affichage",
+      "ui.toggleAria": "Ouvrir les paramètres d’affichage"
     },
     "it": {
       "nav.about": "Chi sono",
@@ -545,7 +588,17 @@
       "errors.noProjects": "Nessun progetto aggiunto.",
       "errors.invalidData": "La struttura dei dati è incompleta. Controlla site, profile, projects e i18n.",
       "aria.navigation": "Navigazione principale",
-      "aria.profileCard": "Scheda profilo"
+      "aria.profileCard": "Scheda profilo",
+      "ui.settings": "Schermo",
+      "ui.title": "Personalizza interfaccia",
+      "ui.scale": "Dimensione interfaccia",
+      "ui.scaleHint": "Ridimensiona testi, spaziature e componenti dell’intera pagina.",
+      "ui.compact": "Layout compatto",
+      "ui.effects": "Animazioni ed effetti",
+      "ui.reset": "Ripristina visualizzazione",
+      "ui.close": "Chiudi impostazioni",
+      "ui.panelAria": "Impostazioni schermo",
+      "ui.toggleAria": "Apri impostazioni schermo"
     },
     "pt": {
       "nav.about": "Sobre mim",
@@ -592,7 +645,17 @@
       "errors.noProjects": "Ainda não existem projetos.",
       "errors.invalidData": "A estrutura de dados está incompleta. Verifica site, profile, projects e i18n.",
       "aria.navigation": "Navegação principal",
-      "aria.profileCard": "Cartão de perfil"
+      "aria.profileCard": "Cartão de perfil",
+      "ui.settings": "Ecrã",
+      "ui.title": "Personalizar interface",
+      "ui.scale": "Escala da interface",
+      "ui.scaleHint": "Ajusta o texto, os espaçamentos e os componentes de toda a página.",
+      "ui.compact": "Layout compacto",
+      "ui.effects": "Animações e efeitos",
+      "ui.reset": "Repor visualização",
+      "ui.close": "Fechar definições",
+      "ui.panelAria": "Definições de visualização",
+      "ui.toggleAria": "Abrir definições de visualização"
     },
     "ja": {
       "nav.about": "プロフィール",
@@ -639,7 +702,17 @@
       "errors.noProjects": "プロジェクトはまだありません。",
       "errors.invalidData": "データ構造が不完全です。site、profile、projects、i18n を確認してください。",
       "aria.navigation": "メインナビゲーション",
-      "aria.profileCard": "プロフィールカード"
+      "aria.profileCard": "プロフィールカード",
+      "ui.settings": "表示",
+      "ui.title": "インターフェースを調整",
+      "ui.scale": "UI サイズ",
+      "ui.scaleHint": "ページ全体の文字、余白、コンポーネントの大きさを変更します。",
+      "ui.compact": "コンパクトレイアウト",
+      "ui.effects": "アニメーションと効果",
+      "ui.reset": "表示設定をリセット",
+      "ui.close": "設定を閉じる",
+      "ui.panelAria": "表示設定",
+      "ui.toggleAria": "表示設定を開く"
     },
     "zh": {
       "nav.about": "关于我",
@@ -686,7 +759,17 @@
       "errors.noProjects": "尚未添加项目。",
       "errors.invalidData": "数据结构不完整。请检查 site、profile、projects 和 i18n。",
       "aria.navigation": "主导航",
-      "aria.profileCard": "个人资料卡"
+      "aria.profileCard": "个人资料卡",
+      "ui.settings": "显示",
+      "ui.title": "自定义界面",
+      "ui.scale": "界面缩放",
+      "ui.scaleHint": "统一调整整个页面的文字、间距和组件大小。",
+      "ui.compact": "紧凑布局",
+      "ui.effects": "动画和效果",
+      "ui.reset": "重置显示设置",
+      "ui.close": "关闭设置",
+      "ui.panelAria": "显示设置",
+      "ui.toggleAria": "打开显示设置"
     },
     "ru": {
       "nav.about": "Обо мне",
@@ -733,11 +816,32 @@
       "errors.noProjects": "Проекты пока не добавлены.",
       "errors.invalidData": "Структура данных неполная. Проверь site, profile, projects и i18n.",
       "aria.navigation": "Основная навигация",
-      "aria.profileCard": "Карточка профиля"
+      "aria.profileCard": "Карточка профиля",
+      "ui.settings": "Вид",
+      "ui.title": "Настройка интерфейса",
+      "ui.scale": "Масштаб интерфейса",
+      "ui.scaleHint": "Изменяет размер текста, отступов и элементов на всей странице.",
+      "ui.compact": "Компактный макет",
+      "ui.effects": "Анимация и эффекты",
+      "ui.reset": "Сбросить настройки вида",
+      "ui.close": "Закрыть настройки",
+      "ui.panelAria": "Настройки отображения",
+      "ui.toggleAria": "Открыть настройки отображения"
     }
   },
   "editor": {
     "localStorageKey": "smapifan.data.override.v2",
     "allowBrowserOverride": true
+  },
+  "ui": {
+    "scale": {
+      "min": 85,
+      "max": 120,
+      "step": 5,
+      "default": 100
+    },
+    "compactByDefault": false,
+    "motionByDefault": true,
+    "preferencesKey": "smapifan.ui.preferences.v1"
   }
 }
