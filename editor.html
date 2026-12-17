@@ -296,7 +296,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="./index.html">
-      <span class="brand-mark" aria-hidden="true">S.</span>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">S.</span>
       <span><span id="brandName">Portfolio</span><small data-i18n="editor.pageKicker"></small></span>
     </a>
     <div class="top-actions">
@@ -430,6 +430,7 @@
 
     function refreshStats() {
       $("brandName").textContent = appData.site.name || "Portfolio";
+      $("brandMark").textContent = (appData.site.name || "P").trim().charAt(0).toUpperCase() || "P";
       $("profileCount").textContent = appData.profile.name ? "1" : "0";
       $("projectCount").textContent = String(appData.projects.length);
       $("languageCount").textContent = String(appData.site.languages.length);
@@ -488,6 +489,7 @@
       try {
         const candidate = candidateFromEditor();
         appData = candidate;
+        if (!appData.site.languages.some((item) => item.code === language)) language = appData.site.defaultLanguage;
         const key = appData.editor?.localStorageKey || FALLBACK_STORAGE_KEY;
         try {
           localStorage.setItem(key, JSON.stringify(appData));
