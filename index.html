@@ -1,204 +1,921 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Smapifan - Profi Portfolio</title>
-<style>
-  body {
-    font-family: 'Arial', sans-serif;
-    margin: 0;
-    padding: 20px;
-    background: #f0f2f5;
-    color: #333;
-  }
-
-  header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #ccc;
-    padding-bottom: 10px;
-  }
-
-  h1 {
-    margin: 0;
-    font-size: 2em;
-  }
-
-  .lang-dropdown {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
-
-  label {
-    margin-right: 8px;
-    font-size: 0.9em;
-  }
-
-  select {
-    padding: 6px 10px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    font-size: 1em;
-  }
-
-  main {
-    max-width: 1200px;
-    margin: 40px auto;
-  }
-
-  section {
-    margin-bottom: 40px;
-  }
-
-  h2 {
-    font-size: 1.8em;
-    margin-bottom: 20px;
-  }
-
-  .project-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-  }
-
-  .pro-card {
-    background: #fff;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    transition: box-shadow 0.3s, transform 0.3s;
-  }
-
-  .pro-card:hover {
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-    transform: translateY(-2px);
-  }
-
-  footer {
-    text-align: center;
-    padding: 20px;
-    color: #777;
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090d">
+  <meta name="description" content="Smapifan — Software, Engines, Games and Tools.">
+  <title>Smapifan — Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090d;
+      --surface: #111117;
+      --surface-raised: #17171f;
+      --accent: #ff304f;
+      --accent-soft: rgba(255,48,79,.14);
+      --text: #f4f2f5;
+      --muted: #a5a1ad;
+      --border: rgba(255,255,255,.09);
+      --radius: 22px;
+      --content: 1120px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 4%, rgba(255,48,79,.12), transparent 34rem),
+        radial-gradient(ellipse at 6% 45%, rgba(115,48,255,.07), transparent 34rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    button, textarea { font: inherit; }
+    button { color: inherit; }
+    button:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+      padding: 14px max(22px, calc((100vw - var(--content)) / 2));
+      background: rgba(9,9,13,.82);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      font-weight: 850;
+      letter-spacing: .03em;
+      font-size: 1.05rem;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, var(--accent), #9d1631);
+      box-shadow: 0 7px 25px rgba(255,48,79,.25);
+      color: white;
+      font-weight: 900;
+    }
+    .header-actions { display: flex; align-items: center; gap: 12px; }
+    .main-nav { display: flex; align-items: center; gap: 5px; }
+    .nav-button, .language-trigger {
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--muted);
+      background: transparent;
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: color .18s ease, background .18s ease, border-color .18s ease;
+      font-size: .92rem;
+    }
+    .nav-button:hover, .language-trigger:hover {
+      color: var(--text);
+      background: rgba(255,255,255,.05);
+      border-color: var(--border);
+    }
+    .nav-button.editor-nav {
+      color: var(--text);
+      border-color: rgba(255,48,79,.35);
+      background: var(--accent-soft);
+    }
+    .language-picker { position: relative; }
+    .language-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border-color: var(--border);
+      color: var(--text);
+      min-width: 132px;
+      justify-content: space-between;
+    }
+    .language-trigger .flag { font-size: 1.05rem; }
+    .chevron { color: var(--muted); font-size: .75rem; transition: transform .18s ease; }
+    .language-trigger[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    .language-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 190px;
+      max-height: min(390px, 70vh);
+      overflow-y: auto;
+      padding: 7px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #15151c;
+      box-shadow: 0 18px 55px rgba(0,0,0,.5);
+    }
+    .language-menu[hidden] { display: none; }
+    .language-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 10px;
+      background: transparent;
+      color: var(--muted);
+      text-align: left;
+      cursor: pointer;
+    }
+    .language-option:hover, .language-option[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .language-option .check { margin-left: auto; color: var(--accent); }
+    main { overflow: hidden; }
+    .container { width: min(var(--content), calc(100% - 44px)); margin-inline: auto; }
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(240px, .6fr);
+      align-items: center;
+      gap: 52px;
+      min-height: 570px;
+      padding-block: 88px 82px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      right: 5%;
+      top: 18%;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,48,79,.20), rgba(255,48,79,0) 68%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+    .eyebrow, .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .eyebrow::before, .section-kicker::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 21px 0 20px;
+      font-size: clamp(3rem, 7vw, 5.65rem);
+      line-height: .99;
+      letter-spacing: -.065em;
+      font-weight: 850;
+    }
+    h1 .accent { color: var(--accent); }
+    .hero-copy {
+      max-width: 670px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.85;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 11px 18px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); border-color: rgba(255,48,79,.45); }
+    .button.primary {
+      color: white;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent), #ca183b);
+      box-shadow: 0 10px 28px rgba(255,48,79,.18);
+    }
+    .button.primary:hover { background: linear-gradient(135deg, #ff4964, #d51a40); }
+    .hero-side {
+      position: relative;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+      box-shadow: 0 25px 80px rgba(0,0,0,.22);
+      transform: rotate(2deg);
+    }
+    .profile-symbol {
+      display: grid;
+      place-items: center;
+      width: 92px;
+      height: 92px;
+      margin-bottom: 23px;
+      border-radius: 27px;
+      color: white;
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(145deg, #ff5269, #9b1433);
+      box-shadow: 0 12px 40px rgba(255,48,79,.25);
+    }
+    .side-label { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .13em; }
+    .side-name { margin: 5px 0 4px; font-size: 1.55rem; font-weight: 850; }
+    .side-caption { color: var(--muted); font-size: .9rem; }
+    .side-line { height: 1px; background: var(--border); margin: 20px 0; }
+    .side-dots { display: flex; gap: 7px; }
+    .side-dots span { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); opacity: .8; }
+    .side-dots span:nth-child(2) { opacity: .45; }
+    .side-dots span:nth-child(3) { opacity: .2; }
+    section.content-section { padding-block: 70px; scroll-margin-top: 90px; }
+    .section-heading { max-width: 710px; margin-bottom: 28px; }
+    h2 {
+      margin: 8px 0 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+    .section-description { margin: 0; max-width: 720px; color: var(--muted); line-height: 1.8; }
+    .about-panel {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 38px;
+      padding: 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(125deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    }
+    .about-text { color: var(--muted); margin: 0; line-height: 1.9; }
+    .focus-title { margin: 0 0 15px; font-size: .93rem; color: var(--text); }
+    .focus-list { display: flex; flex-wrap: wrap; gap: 9px; }
+    .focus-chip, .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: #d3ced8;
+      background: rgba(255,255,255,.035);
+      font-size: .79rem;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+      margin-top: 30px;
+    }
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 265px;
+      padding: 25px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,48,79,.32);
+      background: linear-gradient(145deg, rgba(255,48,79,.07), rgba(255,255,255,.018));
+    }
+    .project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .project-icon {
+      display: grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      color: white;
+      font-weight: 850;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255,48,79,.25);
+    }
+    .project-status {
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #ff9aab;
+      background: var(--accent-soft);
+      font-size: .72rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .project-category { margin: 18px 0 4px; color: var(--accent); font-size: .76rem; font-weight: 750; }
+    .project-name { margin: 0 0 8px; font-size: 1.28rem; letter-spacing: -.025em; }
+    .project-description { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.75; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 20px; }
+    .tag { padding: 4px 9px; font-size: .7rem; }
+    .empty-state { color: var(--muted); padding: 24px; border: 1px dashed var(--border); border-radius: 16px; }
+    .editor-section { padding-top: 40px !important; }
+    .editor-panel {
+      padding: 28px;
+      border: 1px solid rgba(255,48,79,.28);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255,48,79,.055), rgba(255,255,255,.018));
+    }
+    .editor-notice {
+      display: flex;
+      gap: 13px;
+      padding: 15px 17px;
+      margin: 22px 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(0,0,0,.16);
+    }
+    .notice-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 900;
+    }
+    .notice-copy strong { display: block; margin-bottom: 2px; font-size: .9rem; }
+    .notice-copy p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.6; }
+    .editor-label { display: block; margin: 0 0 10px; font-size: .86rem; font-weight: 750; }
+    .editor-textarea {
+      display: block;
+      width: 100%;
+      min-height: 370px;
+      resize: vertical;
+      padding: 17px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: #e8e4ed;
+      background: #09090e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .82rem;
+      line-height: 1.65;
+      tab-size: 2;
+    }
+    .editor-toolbar { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .editor-toolbar .button { min-height: 42px; padding: 9px 13px; font-size: .83rem; }
+    .editor-status { min-height: 27px; margin: 13px 0 0; color: var(--muted); font-size: .83rem; }
+    .editor-status.success { color: #75d6a0; }
+    .editor-status.error { color: #ff8195; }
+    .editor-hint { color: var(--muted); margin: 8px 0 0; font-size: .77rem; }
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      width: min(var(--content), calc(100% - 44px));
+      margin: 55px auto 0;
+      padding: 25px 0 35px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: .83rem;
+    }
+    .footer-button {
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      padding: 5px 0;
+    }
+    .footer-button:hover { color: var(--accent); }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .site-header { padding: 12px 16px; flex-wrap: wrap; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .main-nav { gap: 2px; }
+      .nav-button { padding: 8px 10px; font-size: .84rem; }
+      .language-trigger { min-width: 120px; padding: 8px 10px; }
+      .hero { grid-template-columns: 1fr; min-height: 0; gap: 35px; padding-block: 66px 45px; }
+      .hero-side { max-width: 390px; transform: none; }
+      .about-panel { grid-template-columns: 1fr; gap: 25px; padding: 25px; }
+      .projects-grid { grid-template-columns: 1fr; }
+      section.content-section { padding-block: 50px; }
+      .editor-panel { padding: 20px; }
+      footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+    }
+    @media (max-width: 390px) {
+      .brand { font-size: .95rem; }
+      .header-actions { gap: 5px; }
+      .nav-button { padding-inline: 8px; font-size: .78rem; }
+      .language-trigger { min-width: 105px; font-size: .82rem; }
+      .editor-toolbar .button { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <header class="site-header">
+    <button class="brand" id="brandTop" type="button" aria-label="Smapifan">
+      <span class="brand-mark" aria-hidden="true">S.</span>
+      <span id="brandName">Smapifan</span>
+    </button>
 
-<header>
-  <h1>Smapifan</h1>
-  <div class="lang-dropdown">
-    <label for="languageSelect" id="lang-label"></label>
-    <select id="languageSelect" aria-label="Sprachauswahl"></select>
-  </div>
-</header>
+    <div class="header-actions">
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-button" type="button" data-scroll="about" data-i18n="nav.about"></button>
+        <button class="nav-button" type="button" data-scroll="projects" data-i18n="nav.projects"></button>
+        <button class="nav-button editor-nav" type="button" id="editorNav" aria-expanded="false" aria-controls="editor" data-i18n="nav.editor"></button>
+      </nav>
 
-<main>
-  <section id="about">
-    <h2 id="about-title"></h2>
-    <p id="about-text"></p>
-  </section>
-  <section id="projects">
-    <h2 id="projects-title"></h2>
-    <div class="project-grid" id="project-grid"></div>
-  </section>
-</main>
+      <div class="language-picker" id="languagePicker">
+        <button class="language-trigger" id="languageTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="flag" id="currentFlag" aria-hidden="true">🇩🇪</span>
+          <span id="languageLabel">Deutsch</span>
+          <span class="chevron" aria-hidden="true">▼</span>
+        </button>
+        <div class="language-menu" id="languageMenu" role="listbox" hidden></div>
+      </div>
+    </div>
+  </header>
 
-<footer>
-  &copy; 2024 Smapifan
-</footer>
+  <main>
+    <div class="container">
+      <section class="hero" id="top">
+        <div class="hero-content">
+          <div class="eyebrow" data-i18n="hero.eyebrow"></div>
+          <h1><span id="heroTitle"></span><br><span class="accent" id="heroAccent"></span></h1>
+          <p class="hero-copy" id="heroDescription"></p>
+          <div class="hero-buttons">
+            <button class="button primary" type="button" data-scroll="projects"><span data-i18n="hero.button"></span><span aria-hidden="true">↗</span></button>
+            <button class="button" type="button" data-scroll="about" data-i18n="hero.secondary"></button>
+          </div>
+        </div>
 
-<script>
-const supportedLanguages = ['de', 'en', 'es', 'fr', 'it', 'zh', 'ja', 'ru', 'pt'];
-let currentLang = 'de';
-const translations = {};
+        <aside class="hero-side" aria-label="Profile card">
+          <div class="profile-symbol" aria-hidden="true">S.</div>
+          <div class="side-label" data-i18n="hero.eyebrow"></div>
+          <div class="side-name" id="sideName">Smapifan</div>
+          <div class="side-caption" id="sideHeadline"></div>
+          <div class="side-line"></div>
+          <div class="side-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+        </aside>
+      </section>
 
-// Funktion zum Laden der Übersetzungs-JSONs
-async function loadTranslations() {
-  for (const lang of supportedLanguages) {
-    try {
-      const response = await fetch(`I18N/${lang}.json`);
-      if (response.ok) {
-        translations[lang] = await response.json();
-      } else {
-        console.error(`Fehler beim Laden von I18N/${lang}.json`);
-      }
-    } catch (e) {
-      console.error(`Fetch Fehler für ${lang}:`, e);
+      <section class="content-section" id="about">
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="about.kicker"></div>
+          <h2 id="aboutTitle"></h2>
+          <p class="section-description" id="aboutDescription"></p>
+        </div>
+        <div class="about-panel">
+          <p class="about-text" id="profileDescription"></p>
+          <div>
+            <h3 class="focus-title" data-i18n="about.focusTitle"></h3>
+            <div class="focus-list" id="focusList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="projects">
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="projects.kicker"></div>
+          <h2 data-i18n="projects.title"></h2>
+          <p class="section-description" data-i18n="projects.description"></p>
+        </div>
+        <div class="projects-grid" id="projectsGrid"></div>
+      </section>
+
+      <section class="content-section editor-section" id="editor" hidden>
+        <div class="section-heading">
+          <div class="section-kicker" data-i18n="editor.kicker"></div>
+          <h2 data-i18n="editor.title"></h2>
+          <p class="section-description" data-i18n="editor.description"></p>
+        </div>
+        <div class="editor-panel">
+          <div class="editor-notice">
+            <div class="notice-mark" aria-hidden="true">i</div>
+            <div class="notice-copy">
+              <strong data-i18n="editor.privacyTitle"></strong>
+              <p data-i18n="editor.privacyText"></p>
+            </div>
+          </div>
+          <label class="editor-label" for="dataEditor" data-i18n="editor.jsonLabel"></label>
+          <textarea class="editor-textarea" id="dataEditor" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+          <div class="editor-toolbar">
+            <button class="button" type="button" id="validateButton" data-i18n="editor.validate"></button>
+            <button class="button primary" type="button" id="applyButton" data-i18n="editor.apply"></button>
+            <button class="button" type="button" id="downloadButton" data-i18n="editor.download"></button>
+            <button class="button" type="button" id="restoreButton" data-i18n="editor.restore"></button>
+          </div>
+          <p class="editor-status" id="editorStatus" role="status" aria-live="polite"></p>
+          <p class="editor-hint" data-i18n="editor.parseHint"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span>© <span id="footerYear"></span> <span id="footerName">Smapifan</span> · <span data-i18n="footer.note"></span></span>
+    <button class="footer-button" type="button" data-scroll="top" data-i18n="footer.top"></button>
+  </footer>
+
+  <script>
+    "use strict";
+
+    const DATA_URL = "./Data.json";
+    let serverData = null;
+    let appData = null;
+    let currentLanguage = "de";
+    let editorIsOpen = false;
+
+    const $ = (id) => document.getElementById(id);
+    const clone = (value) => JSON.parse(JSON.stringify(value));
+
+    function readPath(object, path) {
+      return path.split(".").reduce((value, part) => value && value[part] !== undefined ? value[part] : undefined, object);
     }
-  }
-}
 
-// Dropdown mit Sprachen füllen
-function populateLanguageDropdown() {
-  const select = document.getElementById('languageSelect');
-  select.innerHTML = '';
-  supportedLanguages.forEach(lang => {
-    const option = document.createElement('option');
-    option.value = lang;
-    option.textContent = getLanguageName(lang);
-    select.appendChild(option);
-  });
-  select.value = currentLang;
-}
+    function translate(key) {
+      const languagePack = appData && appData.i18n ? appData.i18n[currentLanguage] : null;
+      const fallbackPack = appData && appData.i18n ? appData.i18n[appData.site.defaultLanguage] : null;
+      const value = readPath(languagePack, key);
+      const fallback = readPath(fallbackPack, key);
+      return typeof value === "string" ? value : (typeof fallback === "string" ? fallback : key);
+    }
 
-// Sprachname für Dropdown
-function getLanguageName(code) {
-  const names = {
-    de: 'Deutsch',
-    en: 'English',
-    es: 'Español',
-    fr: 'Français',
-    it: 'Italiano',
-    zh: '中文',
-    ja: '日本語',
-    ru: 'Русский',
-    pt: 'Português'
-  };
-  return names[code] || code;
-}
+    function localized(value) {
+      if (typeof value === "string") return value;
+      if (!value || typeof value !== "object") return "";
+      return value[currentLanguage] || value[appData.site.defaultLanguage] || "";
+    }
 
-// Inhalte aktualisieren
-function updateContent() {
-  const t = translations[currentLang];
+    function validateData(value) {
+      if (!value || typeof value !== "object") throw new Error("root");
+      if (!value.site || !Array.isArray(value.site.languages) || !value.site.languages.length) throw new Error("site");
+      if (!value.site.languages.some((item) => item && item.code === value.site.defaultLanguage)) throw new Error("defaultLanguage");
+      if (!value.profile || !value.profile.name || !value.profile.headline || !value.profile.description || !value.profile.focus) throw new Error("profile");
+      if (!Array.isArray(value.projects)) throw new Error("projects");
+      if (!value.i18n || typeof value.i18n !== "object") throw new Error("i18n");
+      for (const language of value.site.languages) {
+        if (!language.code || !value.i18n[language.code]) throw new Error("languagePack");
+        const pack = value.i18n[language.code];
+        if (!readPath(pack, "nav.about") || !readPath(pack, "nav.projects") || !readPath(pack, "editor.title")) throw new Error("translation");
+      }
+      for (const project of value.projects) {
+        if (!project.id || !project.name || !project.description || !project.category || !project.status || !Array.isArray(project.tags)) throw new Error("project");
+      }
+      return true;
+    }
 
-  document.getElementById('about-title').innerText = t.about_title;
-  document.getElementById('about-text').innerText = t.about_text;
-  document.getElementById('projects-title').innerText = t.projects_title;
+    function applyTheme() {
+      const theme = appData.theme || {};
+      for (const [key, value] of Object.entries(theme)) {
+        if (/^--[a-z0-9-]+$/i.test(key) && typeof value === "string") {
+          document.documentElement.style.setProperty(key, value);
+        }
+      }
+    }
 
-  const grid = document.getElementById('project-grid');
-  grid.innerHTML = '';
-  t.projects.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'pro-card';
-    card.innerHTML = `<h3><a href="${p.link}" target="_blank">${p.name}</a></h3><p>${p.desc}</p>`;
-    grid.appendChild(card);
-  });
-}
+    function renderFocus() {
+      const target = $("focusList");
+      target.replaceChildren();
+      const items = appData.profile.focus[currentLanguage] || appData.profile.focus[appData.site.defaultLanguage] || [];
+      items.forEach((item) => {
+        const chip = document.createElement("span");
+        chip.className = "focus-chip";
+        chip.textContent = item;
+        target.appendChild(chip);
+      });
+    }
 
-// Event Listener für Dropdown
-document.getElementById('languageSelect').addEventListener('change', (e) => {
-  currentLang = e.target.value;
-  updateContent();
-});
+    function renderProjects() {
+      const target = $("projectsGrid");
+      target.replaceChildren();
 
-// Initialisierung
-async function init() {
-  await loadTranslations();
-  populateLanguageDropdown();
+      if (!appData.projects.length) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = translate("errors.noProjects");
+        target.appendChild(empty);
+        return;
+      }
 
-  // Systemsprache automatisch setzen, wenn vorhanden
-  const sysLang = navigator.language.slice(0,2);
-  if (supportedLanguages.includes(sysLang)) {
-    currentLang = sysLang;
-    document.getElementById('languageSelect').value = sysLang;
-  }
-  updateContent();
-}
+      appData.projects.forEach((project) => {
+        const card = document.createElement("article");
+        card.className = "project-card";
 
-init();
-</script>
+        const top = document.createElement("div");
+        top.className = "project-top";
 
+        const icon = document.createElement("div");
+        icon.className = "project-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.textContent = project.icon || project.name.slice(0, 1);
+
+        const status = document.createElement("span");
+        status.className = "project-status";
+        status.textContent = translate("status." + project.status);
+
+        top.append(icon, status);
+
+        const category = document.createElement("div");
+        category.className = "project-category";
+        category.textContent = localized(project.category);
+
+        const name = document.createElement("h3");
+        name.className = "project-name";
+        name.textContent = project.name;
+
+        const description = document.createElement("p");
+        description.className = "project-description";
+        description.textContent = localized(project.description);
+
+        const tags = document.createElement("div");
+        tags.className = "project-tags";
+        project.tags.forEach((tag) => {
+          const item = document.createElement("span");
+          item.className = "tag";
+          item.textContent = tag;
+          tags.appendChild(item);
+        });
+
+        card.append(top, category, name, description, tags);
+        target.appendChild(card);
+      });
+    }
+
+    function closeLanguageMenu(returnFocus) {
+      $("languageMenu").hidden = true;
+      $("languageTrigger").setAttribute("aria-expanded", "false");
+      if (returnFocus) $("languageTrigger").focus();
+    }
+
+    function openLanguageMenu() {
+      $("languageMenu").hidden = false;
+      $("languageTrigger").setAttribute("aria-expanded", "true");
+      const first = $("languageMenu").querySelector("button");
+      if (first) first.focus();
+    }
+
+    function renderLanguageMenu() {
+      const menu = $("languageMenu");
+      menu.replaceChildren();
+
+      appData.site.languages.forEach((language) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "language-option";
+        option.setAttribute("role", "option");
+        option.setAttribute("aria-selected", String(language.code === currentLanguage));
+
+        const flag = document.createElement("span");
+        flag.textContent = language.flag || "🌐";
+        flag.setAttribute("aria-hidden", "true");
+
+        const name = document.createElement("span");
+        name.textContent = language.name;
+
+        const check = document.createElement("span");
+        check.className = "check";
+        check.textContent = language.code === currentLanguage ? "✓" : "";
+        check.setAttribute("aria-hidden", "true");
+
+        option.append(flag, name, check);
+        option.addEventListener("click", () => {
+          currentLanguage = language.code;
+          closeLanguageMenu(false);
+          render();
+        });
+        menu.appendChild(option);
+      });
+
+      const active = appData.site.languages.find((item) => item.code === currentLanguage) || appData.site.languages[0];
+      $("currentFlag").textContent = active.flag || "🌐";
+      $("languageLabel").textContent = active.name;
+      $("languageTrigger").setAttribute("aria-label", translate("language.aria"));
+    }
+
+    function render() {
+      document.documentElement.lang = currentLanguage;
+      document.title = appData.site.title || appData.site.name;
+      $("brandName").textContent = appData.site.name;
+      $("sideName").textContent = appData.profile.name;
+      $("footerName").textContent = appData.site.name;
+      $("footerYear").textContent = appData.site.footerYear || new Date().getFullYear();
+
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = translate(element.dataset.i18n);
+      });
+
+      $("heroTitle").textContent = translate("hero.title");
+      $("heroAccent").textContent = translate("hero.accent");
+      $("heroDescription").textContent = translate("hero.description");
+      $("sideHeadline").textContent = localized(appData.profile.headline);
+      $("aboutTitle").textContent = translate("about.title");
+      $("aboutDescription").textContent = translate("about.description");
+      $("profileDescription").textContent = localized(appData.profile.description);
+
+      renderFocus();
+      renderProjects();
+      renderLanguageMenu();
+      applyTheme();
+
+      $("editorNav").setAttribute("aria-expanded", String(editorIsOpen));
+      $("editor").hidden = !editorIsOpen;
+    }
+
+    function toggleEditor(force) {
+      editorIsOpen = typeof force === "boolean" ? force : !editorIsOpen;
+      $("editor").hidden = !editorIsOpen;
+      $("editorNav").setAttribute("aria-expanded", String(editorIsOpen));
+      if (editorIsOpen) {
+        $("dataEditor").value = JSON.stringify(appData, null, 2);
+        $("editorStatus").textContent = translate("editor.ready");
+        $("editorStatus").className = "editor-status";
+        $("editor").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function setEditorStatus(message, kind) {
+      $("editorStatus").textContent = message;
+      $("editorStatus").className = "editor-status" + (kind ? " " + kind : "");
+    }
+
+    function getEditorCandidate() {
+      const candidate = JSON.parse($("dataEditor").value);
+      validateData(candidate);
+      return candidate;
+    }
+
+    function validateEditor() {
+      try {
+        getEditorCandidate();
+        setEditorStatus(translate("editor.valid"), "success");
+        return true;
+      } catch (error) {
+        setEditorStatus(translate("editor.invalid") + " " + translate("editor.parseHint"), "error");
+        return false;
+      }
+    }
+
+    function applyEditor() {
+      try {
+        const candidate = getEditorCandidate();
+        appData = candidate;
+        if (!appData.site.languages.some((item) => item.code === currentLanguage)) {
+          currentLanguage = appData.site.defaultLanguage;
+        }
+        try {
+          const key = appData.editor && appData.editor.localStorageKey ? appData.editor.localStorageKey : "smapifan.data.override";
+          localStorage.setItem(key, JSON.stringify(appData));
+        } catch (storageError) {
+          // The current page still updates if browser storage is disabled.
+        }
+        render();
+        $("dataEditor").value = JSON.stringify(appData, null, 2);
+        setEditorStatus(translate("editor.applied"), "success");
+      } catch (error) {
+        setEditorStatus(translate("editor.invalid") + " " + translate("editor.parseHint"), "error");
+      }
+    }
+
+    function downloadData() {
+      try {
+        const candidate = getEditorCandidate();
+        const json = JSON.stringify(candidate, null, 2) + "\n";
+        const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Data.json";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        setEditorStatus(translate("editor.valid"), "success");
+      } catch (error) {
+        setEditorStatus(translate("editor.invalid") + " " + translate("editor.parseHint"), "error");
+      }
+    }
+
+    function restoreServerData() {
+      appData = clone(serverData);
+      currentLanguage = appData.site.defaultLanguage;
+      try {
+        const key = serverData.editor && serverData.editor.localStorageKey ? serverData.editor.localStorageKey : "smapifan.data.override";
+        localStorage.removeItem(key);
+      } catch (storageError) {
+        // Restoring the in-memory copy still works without browser storage.
+      }
+      render();
+      $("dataEditor").value = JSON.stringify(appData, null, 2);
+      setEditorStatus(translate("editor.resetDone"), "success");
+    }
+
+    function scrollToSection(id) {
+      const target = $(id);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function initialize() {
+      try {
+        const response = await fetch(DATA_URL, { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        serverData = await response.json();
+        validateData(serverData);
+        appData = clone(serverData);
+
+        try {
+          const key = serverData.editor && serverData.editor.localStorageKey ? serverData.editor.localStorageKey : "smapifan.data.override";
+          const saved = localStorage.getItem(key);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            validateData(parsed);
+            appData = parsed;
+          }
+        } catch (storageError) {
+          // Ignore invalid or unavailable local overrides and use the server file.
+        }
+
+        const browserLanguage = (navigator.language || "").slice(0, 2).toLowerCase();
+        if (appData.site.languages.some((item) => item.code === browserLanguage)) {
+          currentLanguage = browserLanguage;
+        } else {
+          currentLanguage = appData.site.defaultLanguage;
+        }
+
+        render();
+        $("languageTrigger").addEventListener("click", () => {
+          if ($("languageMenu").hidden) openLanguageMenu();
+          else closeLanguageMenu(false);
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!$("languagePicker").contains(event.target)) closeLanguageMenu(false);
+        });
+
+        $("languageTrigger").addEventListener("keydown", (event) => {
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            openLanguageMenu();
+          }
+        });
+
+        $("languageMenu").addEventListener("keydown", (event) => {
+          const options = Array.from($("languageMenu").querySelectorAll("button"));
+          const index = options.indexOf(document.activeElement);
+          if (event.key === "Escape") {
+            event.preventDefault();
+            closeLanguageMenu(true);
+          } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            const step = event.key === "ArrowDown" ? 1 : -1;
+            const next = (index + step + options.length) % options.length;
+            options[next].focus();
+          } else if (event.key === "Home" && options.length) {
+            event.preventDefault();
+            options[0].focus();
+          } else if (event.key === "End" && options.length) {
+            event.preventDefault();
+            options[options.length - 1].focus();
+          }
+        });
+
+        document.querySelectorAll("[data-scroll]").forEach((button) => {
+          button.addEventListener("click", () => scrollToSection(button.dataset.scroll));
+        });
+
+        $("brandTop").addEventListener("click", () => scrollToSection("top"));
+        $("editorNav").addEventListener("click", () => toggleEditor());
+        $("validateButton").addEventListener("click", validateEditor);
+        $("applyButton").addEventListener("click", applyEditor);
+        $("downloadButton").addEventListener("click", downloadData);
+        $("restoreButton").addEventListener("click", restoreServerData);
+        $("dataEditor").addEventListener("input", () => setEditorStatus(translate("editor.ready"), ""));
+      } catch (error) {
+        document.body.textContent = "Data.json konnte nicht geladen werden / Data.json could not be loaded.";
+      }
+    }
+
+    initialize();
+  </script>
 </body>
 </html>
